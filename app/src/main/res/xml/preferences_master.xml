@@ -35,6 +35,12 @@
     <com.benny.openlauncher.widget.ColorPreferenceCategory android:title="@string/pref_title__others">
 
         <PreferenceScreen
+            android:fragment="com.benny.openlauncher.fragment.SettingsGlassFragment"
+            android:icon="@drawable/ic_palette"
+            android:key="@string/pref_key__glass"
+            android:title="Liquid Glass" />
+
+        <PreferenceScreen
             android:fragment="com.benny.openlauncher.fragment.SettingsBehaviorFragment"
             android:icon="@drawable/ic_behavior"
             android:key="@string/pref_key__cat_behavior"
