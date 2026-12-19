@@ -10,13 +10,14 @@ import android.view.WindowInsets;
 import android.view.animation.AccelerateDecelerateInterpolator;
 
 import com.benny.openlauncher.R;
+import com.benny.openlauncher.glass.GlassView;
 import com.benny.openlauncher.manager.Setup;
 
 import net.gsantner.opoc.util.Callback;
 
-import io.codetail.widget.RevealFrameLayout;
+import android.widget.FrameLayout;
 
-public class AppDrawerController extends RevealFrameLayout {
+public class AppDrawerController extends FrameLayout {
     public AppDrawerPage _drawerViewPage;
     public AppDrawerGrid _drawerViewGrid;
     public int _drawerMode;
@@ -59,10 +60,11 @@ public class AppDrawerController extends RevealFrameLayout {
 
     public void open(int cx, int cy) {
         if (_isOpen) return;
+        GlassView.applyGlass(getDrawer());
         _isOpen = true;
 
         _drawerAnimationTime = Setup.appSettings().getAnimationSpeed() * 10;
-        _appDrawerAnimator = io.codetail.animation.ViewAnimationUtils.createCircularReveal(getDrawer(), cx, cy, 0, Math.max(getWidth(), getHeight()));
+        _appDrawerAnimator = android.view.ViewAnimationUtils.createCircularReveal(getDrawer(), cx, cy, 0, Math.max(getWidth(), getHeight()));
         _appDrawerAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
         _appDrawerAnimator.setDuration(_drawerAnimationTime);
         _appDrawerAnimator.addListener(new Animator.AnimatorListener() {
@@ -94,7 +96,7 @@ public class AppDrawerController extends RevealFrameLayout {
         _isOpen = false;
 
         _drawerAnimationTime = Setup.appSettings().getAnimationSpeed() * 10;
-        _appDrawerAnimator = io.codetail.animation.ViewAnimationUtils.createCircularReveal(getDrawer(), cx, cy, Math.max(getWidth(), getHeight()), 0);
+        _appDrawerAnimator = android.view.ViewAnimationUtils.createCircularReveal(getDrawer(), cx, cy, Math.max(getWidth(), getHeight()), 0);
         _appDrawerAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
         _appDrawerAnimator.setDuration(_drawerAnimationTime);
         _appDrawerAnimator.addListener(new Animator.AnimatorListener() {
