@@ -4,10 +4,10 @@ import android.content.SharedPreferences;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.support.v7.preference.Preference;
-import android.support.v7.preference.PreferenceFragmentCompat;
-import android.support.v7.preference.PreferenceGroup;
-import android.support.v7.widget.Toolbar;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceGroup;
+import androidx.appcompat.widget.Toolbar;
 import android.util.TypedValue;
 
 import com.benny.openlauncher.R;
@@ -23,7 +23,8 @@ public abstract class SettingsBaseFragment extends PreferenceFragmentCompat impl
             R.string.pref_key__gesture_swipe_up,
             R.string.pref_key__gesture_swipe_down,
             R.string.pref_key__gesture_pinch_in,
-            R.string.pref_key__gesture_pinch_out
+            R.string.pref_key__gesture_pinch_out,
+            R.string.pref_key__glass
     ));
 
     @Override
@@ -56,7 +57,9 @@ public abstract class SettingsBaseFragment extends PreferenceFragmentCompat impl
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
         updateSummaries();
-        if (!noRestart.contains(key)) {
+        boolean restartFree = false;
+        for (int id : noRestart) if (getString(id).equals(key)) restartFree = true;
+        if (!restartFree) {
             AppSettings.get().setAppRestartRequired(true);
         }
     }
