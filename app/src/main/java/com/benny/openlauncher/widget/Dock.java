@@ -2,12 +2,13 @@ package com.benny.openlauncher.widget;
 
 import android.content.Context;
 import android.graphics.Point;
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 
 import com.benny.openlauncher.activity.HomeActivity;
+import com.benny.openlauncher.glass.GlassView;
 import com.benny.openlauncher.manager.Setup;
 import com.benny.openlauncher.model.Item;
 import com.benny.openlauncher.util.Definitions.ItemPosition;
@@ -36,6 +37,7 @@ public final class Dock extends CellContainer implements DesktopCallback {
     }
 
     public final void initDock() {
+        GlassView.applyGlass(this);
         int columns = Setup.appSettings().getDockColumnCount();
         int rows = Setup.appSettings().getDockRowCount();
         setGridSize(columns, rows);

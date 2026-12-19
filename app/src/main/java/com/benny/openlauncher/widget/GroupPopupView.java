@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.support.v7.widget.CardView;
+import androidx.cardview.widget.CardView;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -30,10 +30,10 @@ import com.benny.openlauncher.viewutil.ItemViewFactory;
 
 import net.gsantner.opoc.util.ContextUtils;
 
-import io.codetail.animation.ViewAnimationUtils;
-import io.codetail.widget.RevealFrameLayout;
+import android.view.ViewAnimationUtils;
+import android.widget.FrameLayout;
 
-public class GroupPopupView extends RevealFrameLayout {
+public class GroupPopupView extends FrameLayout {
     private boolean _isShowing;
     private CardView _popupCard;
     private CellContainer _cellContainer;
