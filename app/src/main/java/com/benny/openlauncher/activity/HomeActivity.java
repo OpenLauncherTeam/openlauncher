@@ -13,11 +13,11 @@ import android.content.pm.LauncherApps;
 import android.os.Build;
 import android.os.Build.VERSION;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.support.v4.app.NotificationManagerCompat;
-import android.support.v4.view.ViewPager;
-import android.support.v4.widget.DrawerLayout;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.app.NotificationManagerCompat;
+import androidx.viewpager.widget.ViewPager;
+import androidx.drawerlayout.widget.DrawerLayout;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -305,7 +305,7 @@ public final class HomeActivity extends Activity implements OnDesktopEditListene
 
         // set background colors
         getDesktop().setBackgroundColor(appSettings.getDesktopBackgroundColor());
-        getDock().setBackgroundColor(appSettings.getDockColor());
+        if (com.benny.openlauncher.glass.GlassSettings.enabled(this)) com.benny.openlauncher.glass.GlassView.applyGlass(getDock()); else getDock().setBackgroundColor(appSettings.getDockColor());
 
         // set frame colors
         getMinibarFrame().setBackgroundColor(appSettings.getMinibarBackgroundColor());
